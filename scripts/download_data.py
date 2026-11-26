@@ -12,7 +12,7 @@ import argparse
 import subprocess
 import sys
 
-from fakenews.utils.config import load_config, resolve
+from src.utils.config import load_config, resolve
 
 
 def main() -> None:
