@@ -1,4 +1,4 @@
-"""Bước 2: xây dựng đặc trưng TF-IDF, FastText (mean pooling) và chuỗi chỉ số cho CNN/LSTM/BiLSTM.
+"""Bước 2: xây dựng đặc trưng TF-IDF, FastText (mean pooling) và chuỗi chỉ số cho CNN/LSTM.
 
 Mọi bộ biểu diễn (TF-IDF, FastText, vocab) chỉ được fit trên tập TRAIN để tránh rò rỉ dữ liệu.
 """
@@ -49,7 +49,7 @@ def main() -> None:
     for n in ("train", "val", "test"):
         np.save(feat / f"X_{n}_fasttext.npy", mean_pool(ft, tokens[n]))
 
-    # ---- Chuỗi chỉ số + ma trận embedding (cho CNN / LSTM / BiLSTM) ----
+    # ---- Chuỗi chỉ số + ma trận embedding (cho CNN / LSTM) ----
     sq = cfg["sequence"]
     vocab = Vocab.build(tokens["train"], sq["min_word_freq"], sq["pad_token"], sq["unk_token"])
     for n in ("train", "val", "test"):

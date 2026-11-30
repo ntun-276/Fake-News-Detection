@@ -69,9 +69,6 @@ models:
   lstm:
     hidden_size: 128
     num_layers: 1
-  bilstm:
-    hidden_size: 128
-    num_layers: 1
   freeze_embedding: false
 
 baselines:

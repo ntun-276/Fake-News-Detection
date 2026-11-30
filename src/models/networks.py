@@ -1,4 +1,4 @@
-"""Kiến trúc CNN / LSTM / BiLSTM cho phân loại văn bản (PyTorch)."""
+"""Kiến trúc CNN / LSTM cho phân loại văn bản (PyTorch)."""
 from __future__ import annotations
 
 import numpy as np
@@ -57,18 +57,13 @@ class LSTMClassifier(_RNNClassifier):
     bidirectional = False
 
 
-class BiLSTMClassifier(_RNNClassifier):
-    bidirectional = True
-
-
 def build_model(name: str, vocab_size: int, emb_dim: int, emb_matrix, cfg: dict) -> nn.Module:
     drop = cfg["training"]["dropout"]
     freeze = cfg["models"]["freeze_embedding"]
     if name == "cnn":
         m = cfg["models"]["cnn"]
         return TextCNN(vocab_size, emb_dim, emb_matrix, freeze, tuple(m["kernel_sizes"]), m["num_filters"], drop)
-    if name in ("lstm", "bilstm"):
+    if name == "lstm":
         m = cfg["models"][name]
-        cls = LSTMClassifier if name == "lstm" else BiLSTMClassifier
-        return cls(vocab_size, emb_dim, emb_matrix, freeze, m["hidden_size"], m["num_layers"], drop)
+        return LSTMClassifier(vocab_size, emb_dim, emb_matrix, freeze, m["hidden_size"], m["num_layers"], drop)
     raise ValueError(f"Model không hợp lệ: {name}")

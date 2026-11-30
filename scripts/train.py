@@ -1,8 +1,7 @@
 """Bước 3: huấn luyện + đánh giá trên tập test.
 
 Ví dụ:
-  python scripts/train.py --model bilstm
-  python scripts/train.py --model all          # cnn, lstm, bilstm
+    python scripts/train.py --model all          # cnn, lstm
   python scripts/train.py --model baselines    # TF-IDF + Logistic Regression / Linear SVM
   python scripts/train.py --model cnn --epochs 3 --batch-size 16   # chạy thử
 """
@@ -64,7 +63,7 @@ def run_deep(name, cfg, feat, art, rep, device):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=None)
-    ap.add_argument("--model", default="all", choices=["cnn", "lstm", "bilstm", "all", "baselines"])
+    ap.add_argument("--model", default="all", choices=["cnn", "lstm", "all", "baselines"])
     ap.add_argument("--epochs", type=int, default=None)
     ap.add_argument("--batch-size", type=int, default=None)
     ap.add_argument("--lr", type=float, default=None)
@@ -87,7 +86,7 @@ def main() -> None:
     if args.model == "baselines":
         run_baselines(cfg, feat, rep)
     else:
-        for name in (["cnn", "lstm", "bilstm"] if args.model == "all" else [args.model]):
+        for name in (["cnn", "lstm"] if args.model == "all" else [args.model]):
             run_deep(name, cfg, feat, art, rep, device)
 
 

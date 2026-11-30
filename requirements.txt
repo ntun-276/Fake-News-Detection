@@ -11,7 +11,7 @@ underthesea>=6.8          # tách từ tiếng Việt (word_tokenize)
 gensim>=4.3               # FastText / Word2Vec
 scikit-learn>=1.4         # TF-IDF, metrics, train_test_split
 
-# --- Deep Learning (CNN / LSTM / BiLSTM) ---
+# --- Deep Learning (CNN / LSTM) ---
 torch>=2.3
 
 # --- Trực quan hoá ---

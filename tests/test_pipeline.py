@@ -3,7 +3,7 @@ import torch
 
 from src.data.preprocess import TextPreprocessor, clean_text, expand_abbreviations
 from src.features.sequence import Vocab, pad_truncate
-from src.models.networks import BiLSTMClassifier, LSTMClassifier, TextCNN
+from src.models.networks import LSTMClassifier, TextCNN
 
 CFG = {"lowercase": True, "remove_urls": True, "remove_html": True, "remove_special_chars": True,
        "normalize_unicode": True, "expand_abbreviations": True, "remove_stopwords": True,
@@ -37,5 +37,5 @@ def test_vocab_and_padding():
 def test_models_forward_shapes():
     x = torch.randint(1, 50, (4, 20))
     x[0, 10:] = 0
-    for m in (TextCNN(50, 16), LSTMClassifier(50, 16, hidden_size=8), BiLSTMClassifier(50, 16, hidden_size=8)):
+    for m in (TextCNN(50, 16), LSTMClassifier(50, 16, hidden_size=8)):
         assert m(x).shape == (4,)
