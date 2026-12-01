@@ -89,14 +89,14 @@ Các file kết quả chi tiết:
 - Loại trùng lặp và chống trùng train với val/test.
 
 ### Biểu diễn đặc trưng
-- **TF-IDF**: unigram + bigram, dùng cho Logistic Regression và Linear SVM.
-- **FastText**: vector 100 chiều; mỗi văn bản được biểu diễn bằng trung bình vector từ.
-- **Chuỗi chỉ số**: độ dài tối đa 1000 token, dùng làm đầu vào cho CNN và LSTM.
+- F-IDF: unigram + bigram, dùng cho Logistic Regression và Linear SVM.
+- FastText: vector 100 chiều; mỗi văn bản được biểu diễn bằng trung bình vector từ.
+- Chuỗi chỉ số: độ dài tối đa 1000 token, dùng làm đầu vào cho CNN và LSTM.
 - TF-IDF, FastText và vocabulary được fit từ tập train để tránh rò rỉ dữ liệu.
 
 ### Mô hình
-- **CNN**: convolution với kernel 3, 4, 5; 100 filter mỗi kernel; max pooling.
-- **LSTM**: một lớp, hidden size 128.
+- CNN: convolution với kernel 3, 4, 5; 100 filter mỗi kernel; max pooling.
+- LSTM: một lớp, hidden size 128.
 - Huấn luyện PyTorch bằng Adam, binary cross entropy, gradient clipping và early stopping.
 
 
@@ -135,23 +135,13 @@ Cần đăng nhập Kaggle và cấu hình API/token theo tài khoản của b�
 
 
 ## 5. Chạy pipeline
-Chạy lần lượt:
 ```bash
-python -m scripts.preprocess
-python -m scripts.build_features
-python -m scripts.train --model baselines
-python -m scripts.train --model all
-python -m scripts.compare
+python -m scripts.preprocess                  # EDA, làm sạch, tách từ, chia train/val/test
+python -m scripts.build_features              # tạo TF-IDF, FastText, chuỗi token và embedding matrix
+python -m scripts.train --model baselines     # huấn luyện Logistic Regression và Linear SVM
+python -m scripts.train --model all           # huấn luyện CNN và LSTM
+python -m scripts.compare                     # tổng hợp metrics thành reports/comparison.csv
 ```
-
-Mô tả lệnh:
-- `scripts.preprocess`: EDA, làm sạch, tách từ, chia train/val/test.
-- `scripts.build_features`: tạo TF-IDF, FastText, chuỗi token và embedding matrix.
-- `scripts.train --model baselines`: huấn luyện Logistic Regression và Linear SVM.
-- `scripts.train --model cnn`: huấn luyện CNN.
-- `scripts.train --model lstm`: huấn luyện LSTM.
-- `scripts.train --model all`: huấn luyện CNN và LSTM.
-- `scripts.compare`: tổng hợp metrics thành `reports/comparison.csv`.
 
 Ví dụ chạy thử:
 ```bash
