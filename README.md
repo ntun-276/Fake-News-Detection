@@ -54,8 +54,6 @@ Fake-News-Detection/
 - PhoBERT + Linear SVM
 - PhoBERT + Random Forest
 
-> **Lưu ý:** PhoBERT chỉ dùng để trích xuất embedding đặc trưng; bước phân loại nhãn dùng các mô hình ML truyền thống, không dùng CNN/LSTM.
-
 ## Kết quả mô hình
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|
@@ -72,7 +70,6 @@ python -m venv .venv
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
-
 ## Chạy pipeline
 ```bash
 python -m scripts.preprocess
