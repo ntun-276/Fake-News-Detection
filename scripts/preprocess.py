@@ -78,7 +78,7 @@ def main() -> None:
     n_tok = full[tok_col].str.split().str.len()
     print("\nSố token sau tiền xử lý: mean %.0f | median %.0f | p75 %.0f | p90 %.0f | p95 %.0f | max %d"
           % (n_tok.mean(), n_tok.median(), *n_tok.quantile([.75, .9, .95]), n_tok.max()))
-    print("-> chọn sequence.max_seq_len trong configs/config.yaml dựa trên các phân vị này")
+    print("-> chọn phobert.max_length trong configs/config.yaml dựa trên các phân vị này")
     print(f"Đã lưu vào {out}")
 
 

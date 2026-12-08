@@ -11,8 +11,12 @@ from src.utils.config import load_config, resolve
 def main() -> None:
     cfg = load_config()
     rep = resolve(cfg, "reports_dir")
+    target_models = ["tfidf_logreg", "tfidf_linear_svm", *cfg["ml_models"].keys()]
     rows = []
-    for f in sorted(rep.glob("metrics_*.json")):
+    for model_name in target_models:
+        f = rep / f"metrics_{model_name}.json"
+        if not f.exists():
+            continue
         m = json.loads(f.read_text())
         rows.append({"model": f.stem.replace("metrics_", ""),
                      **{k: round(m[k], 4) for k in ("accuracy", "precision", "recall", "f1")}})

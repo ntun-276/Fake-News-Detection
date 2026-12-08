@@ -36,12 +36,6 @@ preprocess:
   remove_stopwords: true
   tokenizer: underthesea    # word_tokenize -> chính_phủ, công_bố, ...
 
-sequence:
-  max_seq_len: 1000         # ~p87 của số token (median 462, p90 1132); xem log của preprocess.py
-  min_word_freq: 1
-  pad_token: "<PAD>"
-  unk_token: "<UNK>"
-
 tfidf:
   ngram_range: [1, 2]
   min_df: 1                 # số nguyên (xem docs/notes_on_report.md về min_df/max_df = 1.0)
@@ -54,23 +48,16 @@ fasttext:
   epochs: 10
   workers: 2
 
-training:
-  epochs: 100
-  batch_size: 32
-  learning_rate: 0.01
-  dropout: 0.5
-  early_stopping_patience: 10   # bổ sung để tránh overfit khi chạy 100 epoch
-  weight_decay: 0.0
-
-models:
-  cnn:
-    kernel_sizes: [3, 4, 5]
-    num_filters: 100
-  lstm:
-    hidden_size: 128
-    num_layers: 1
-  freeze_embedding: false
+phobert:
+  model_name: vinai/phobert-base
+  max_length: 256
+  batch_size: 16
 
 baselines:
   logistic_regression: {C: 1.0, max_iter: 1000}
   linear_svm: {C: 1.0}
+
+ml_models:
+  phobert_logreg: {C: 1.0, max_iter: 2000}
+  phobert_linear_svm: {C: 1.0}
+  phobert_random_forest: {n_estimators: 300, n_jobs: -1}

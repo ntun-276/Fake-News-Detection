@@ -1,5 +1,5 @@
 # --- Dữ liệu & tính toán ---
-numpy>=1.26
+numpy>=1.26,<2.0
 pandas>=2.1
 scipy>=1.11
 pyyaml>=6.0
@@ -11,8 +11,10 @@ underthesea>=6.8          # tách từ tiếng Việt (word_tokenize)
 gensim>=4.3               # FastText / Word2Vec
 scikit-learn>=1.4         # TF-IDF, metrics, train_test_split
 
-# --- Deep Learning (CNN / LSTM) ---
+# --- Deep Learning / Transformer embeddings ---
 torch>=2.3
+transformers>=4.46
+sentencepiece>=0.2
 
 # --- Trực quan hoá ---
 matplotlib>=3.8

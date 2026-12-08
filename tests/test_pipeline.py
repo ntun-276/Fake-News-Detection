@@ -3,7 +3,7 @@ import torch
 
 from src.data.preprocess import TextPreprocessor, clean_text, expand_abbreviations
 from src.features.sequence import Vocab, pad_truncate
-from src.models.networks import LSTMClassifier, TextCNN
+from src.features.phobert import masked_mean_pool
 
 CFG = {"lowercase": True, "remove_urls": True, "remove_html": True, "remove_special_chars": True,
        "normalize_unicode": True, "expand_abbreviations": True, "remove_stopwords": True,
@@ -34,8 +34,14 @@ def test_vocab_and_padding():
     assert arr.shape == (2, 3) and arr[0].tolist() == [2, 3, 4] and arr[1].tolist() == [2, 0, 0]
 
 
-def test_models_forward_shapes():
-    x = torch.randint(1, 50, (4, 20))
-    x[0, 10:] = 0
-    for m in (TextCNN(50, 16), LSTMClassifier(50, 16, hidden_size=8)):
-        assert m(x).shape == (4,)
+def test_masked_mean_pool():
+    hidden = torch.tensor(
+        [
+            [[1.0, 3.0], [3.0, 5.0], [100.0, 100.0]],
+            [[2.0, 4.0], [4.0, 6.0], [6.0, 8.0]],
+        ]
+    )
+    mask = torch.tensor([[1, 1, 0], [1, 1, 1]])
+    pooled = masked_mean_pool(hidden, mask)
+    expected = torch.tensor([[2.0, 4.0], [4.0, 6.0]])
+    assert torch.allclose(pooled, expected)

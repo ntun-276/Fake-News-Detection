@@ -1,18 +1,17 @@
-"""Bước 2: xây dựng đặc trưng TF-IDF, FastText (mean pooling) và chuỗi chỉ số cho CNN/LSTM.
+"""Bước 2: xây dựng đặc trưng TF-IDF, FastText và embedding PhoBERT.
 
-Mọi bộ biểu diễn (TF-IDF, FastText, vocab) chỉ được fit trên tập TRAIN để tránh rò rỉ dữ liệu.
+Mọi bộ biểu diễn chỉ được fit/suy diễn theo train pipeline để tránh rò rỉ dữ liệu.
 """
 from __future__ import annotations
 
 import argparse
-import json
 
 import numpy as np
 import pandas as pd
 import scipy.sparse as sp
 
 from src.features.fasttext import mean_pool, train_fasttext
-from src.features.sequence import Vocab, embedding_matrix, pad_truncate
+from src.features.phobert import extract_phobert_features
 from src.features.tf_idf import build_tfidf, save_tfidf
 from src.utils.config import load_config, resolve, set_seed
 
@@ -49,15 +48,19 @@ def main() -> None:
     for n in ("train", "val", "test"):
         np.save(feat / f"X_{n}_fasttext.npy", mean_pool(ft, tokens[n]))
 
-    # ---- Chuỗi chỉ số + ma trận embedding (cho CNN / LSTM) ----
-    sq = cfg["sequence"]
-    vocab = Vocab.build(tokens["train"], sq["min_word_freq"], sq["pad_token"], sq["unk_token"])
+    # ---- PhoBERT embeddings (cho các bộ phân loại ML) ----
+    pb = cfg["phobert"]
     for n in ("train", "val", "test"):
-        ids = [vocab.encode(t) for t in tokens[n]]
-        np.save(feat / f"seq_{n}.npy", pad_truncate(ids, sq["max_seq_len"]))
-    np.save(feat / "embedding_matrix.npy", embedding_matrix(vocab, ft))
-    (art / "vocab.json").write_text(json.dumps(vocab.to_dict(), ensure_ascii=False), encoding="utf-8")
-    print(f"vocab (sequence) = {len(vocab)} | max_seq_len = {sq['max_seq_len']}")
+        np.save(
+            feat / f"X_{n}_phobert.npy",
+            extract_phobert_features(
+                texts[n],
+                model_name=pb["model_name"],
+                max_length=pb["max_length"],
+                batch_size=pb["batch_size"],
+            ),
+        )
+    print(f"PhoBERT model = {pb['model_name']} | max_length = {pb['max_length']}")
 
 
 if __name__ == "__main__":

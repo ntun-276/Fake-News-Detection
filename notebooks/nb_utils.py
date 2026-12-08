@@ -81,10 +81,10 @@ def load_processed() -> dict[str, pd.DataFrame]:
 
 def load_features() -> dict:
     f = P("features_dir")
-    out = {"emb": np.load(f / "embedding_matrix.npy")}
+    out = {}
     for n in SPLITS:
         out[f"y_{n}"] = np.load(f / f"y_{n}.npy")
-        out[f"seq_{n}"] = np.load(f / f"seq_{n}.npy")
+        out[f"phobert_{n}"] = np.load(f / f"X_{n}_phobert.npy")
         out[f"ft_{n}"] = np.load(f / f"X_{n}_fasttext.npy")
         out[f"tfidf_{n}"] = sp.load_npz(f / f"X_{n}_tfidf.npz")
     return out
@@ -94,16 +94,14 @@ def load_stopwords() -> set[str]:
     return {w.strip().lower() for w in P("stopwords_file").read_text(encoding="utf-8").splitlines() if w.strip()}
 
 
-def load_deep(name: str, emb: np.ndarray):
-    """Dựng mô hình và nạp trọng số đã lưu bởi scripts/train.py (None nếu chưa có)."""
-    import torch
+def load_estimator(name: str):
+    """Nạp mô hình ML đã lưu bởi scripts/train.py (None nếu chưa có)."""
+    import joblib
 
-    ckpt = P("artifacts_dir") / "models" / f"{name}.pt"
+    ckpt = P("artifacts_dir") / "models" / f"{name}.joblib"
     if not ckpt.exists():
         return None
-    model = pkg("models.networks").build_model(name, emb.shape[0], emb.shape[1], emb, CFG)
-    model.load_state_dict(torch.load(ckpt, map_location="cpu"))
-    return model.eval()
+    return joblib.load(ckpt)
 
 
 # ----------------------------------------------------------------------------- phân tích từ
