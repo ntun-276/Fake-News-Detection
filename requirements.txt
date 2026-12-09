@@ -26,3 +26,4 @@ kaggle>=1.6
 # --- Test & notebook ---
 pytest>=8.0
 jupyterlab>=4.0
+ipywidgets>=8.1
