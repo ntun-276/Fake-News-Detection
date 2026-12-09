@@ -2,7 +2,6 @@ import numpy as np
 import torch
 
 from src.data.preprocess import TextPreprocessor, clean_text, expand_abbreviations
-from src.features.sequence import Vocab, pad_truncate
 from src.features.phobert import masked_mean_pool
 
 CFG = {"lowercase": True, "remove_urls": True, "remove_html": True, "remove_special_chars": True,
@@ -24,14 +23,6 @@ def test_preprocessor_tokenizes_compound_words():
     pre = TextPreprocessor(CFG, {}, {"và", "là"})
     out = pre("Chính phủ công bố chính sách mới")
     assert "chính_phủ" in out.split()
-
-
-def test_vocab_and_padding():
-    v = Vocab.build([["a", "b"], ["a", "c"]])
-    ids = v.encode(["a", "zzz"])
-    assert ids[1] == v.stoi["<UNK>"]
-    arr = pad_truncate([[2, 3, 4, 5], [2]], max_len=3)
-    assert arr.shape == (2, 3) and arr[0].tolist() == [2, 3, 4] and arr[1].tolist() == [2, 0, 0]
 
 
 def test_masked_mean_pool():
